@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>平抛与落点</title>
+<style>__CSS__</style>
+</head>
+<body>
+<main>
+  <header>
+    <span class="brand"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M2 5 Q19 5 25 24" fill="none" stroke="currentColor" stroke-dasharray="4 3" stroke-width="2.5"/><circle cx="4" cy="5" r="4" fill="currentColor"/><path d="M12 24H28" stroke="currentColor" stroke-width="3"/></svg> 物理演示台</span>
+    <span>力学　/　平抛运动</span>
+  </header>
+  <h1 id="title"></h1>
+  <div class="layout">
+    <section class="panel">
+      <div class="board">
+        <div class="row"><b>运动轨迹</b><span id="phase"></span></div>
+        <svg id="plot" viewBox="0 0 640 350" role="img" aria-label="平抛轨迹与水平地面，横纵轴等比例">
+          <defs><pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" stroke="#ffffff13" fill="none"/></pattern></defs>
+          <rect x="56" y="24" width="556" height="234" fill="url(#grid)"/>
+          <g stroke="#a2c5bf" stroke-width="2" fill="none">
+            <path d="M56 14V258H620 M50 22L56 14L62 22 M612 252L620 258L612 264"/>
+          </g>
+          <text x="34" y="24">y</text><text x="618" y="285">x</text><text x="30" y="280">O</text>
+          <text id="height" x="71" y="31"></text>
+          <g id="zone" stroke="#56ebbd" stroke-width="4" fill="#153c3b">
+            <line y1="258" y2="258" stroke-width="9"/><circle cy="258" r="7"/><circle cy="258" r="7"/>
+          </g>
+          <path id="guide" stroke="#ffdf85" stroke-width="3" stroke-dasharray="6 7" fill="none"/>
+          <path id="trail" stroke="#ffdf85" stroke-width="4" fill="none"/>
+          <path id="projection" stroke="#ffffff85" stroke-width="2" stroke-dasharray="4 6" fill="none"/>
+          <text id="range" y="303" text-anchor="middle"></text>
+          <g id="velocityVector"></g>
+          <circle id="ball" r="10" fill="#ffdc70" stroke="#fff5c7" stroke-width="3"/>
+        </svg>
+        <div id="velocity"></div><div id="meters"></div><div class="row legend"><span id="goal"></span><span>等比例轨迹</span></div>
+      </div>
+      <div class="transport">
+        <div class="row readout"><span id="clock"></span><span id="position"></span></div>
+        <input id="time" type="range" min="0" max="1000" value="0" aria-label="飞行进度">
+        <div class="row"><button id="play" class="primary">播放</button><button id="start">回到起点</button><button id="end">首触地</button><small>演示用时 4 秒</small></div>
+      </div>
+    </section>
+    <aside class="panel controls">
+      <div class="row"><h2>实验条件</h2><button id="reset">复位</button></div>
+      <div id="inputs"></div>
+      <p id="error" role="alert"></p>
+      <div id="limits" class="row"><button id="low">试左端</button><button id="high">试右端</button></div>
+      <button id="save">另存当前场景 JSON</button>
+      <p class="note">调参后重新计算。复位恢复打开课件时的条件。</p>
+    </aside>
+  </div>
+  <section class="panel results">
+    <div class="row"><h2 id="heading">推导结果</h2><b id="verdict"></b></div>
+    <div class="values">
+      <div>飞行时间<strong id="T"></strong>T = √(2H/g)</div>
+      <div>水平射程<strong id="X"></strong>X = v₀T</div>
+      <div id="speedBox">命中速率<strong id="speeds"></strong><span id="constraint"></span></div>
+    </div>
+    <p id="reason"></p>
+    <p id="ratio"></p>
+  </section>
+  <p class="note">以抛出点正下方为原点，向右、向上为正。质点水平抛出，重力恒定，忽略空气阻力。地面水平，首次触地即止。</p>
+  __SOURCE_NOTICE__
+</main>
+<script type="application/json" id="scene">__SCENE__</script>
+<script>__PLAYER__</script>
+</body>
+</html>

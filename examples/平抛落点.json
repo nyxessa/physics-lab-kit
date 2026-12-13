@@ -1,0 +1,9 @@
+{
+  "format": "physics-lab-kit.scene",
+  "version": 1,
+  "model": "horizontal-projectile",
+  "title": "平抛运动 · 落点与命中速率",
+  "parameters": { "H": 20, "v0": 6, "g": 10 },
+  "target": { "a": 10, "b": 14, "includeA": true, "includeB": true },
+  "sources": { "H": "given", "v0": "given", "g": "given", "a": "given", "b": "given" }
+}

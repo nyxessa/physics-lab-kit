@@ -1,0 +1,4 @@
+interface:
+  display_name: "高中物理演示台"
+  short_description: "把多过程力学、电磁场粒子和电路等物理题做成可编辑的离线互动课件"
+  default_prompt: "请用 $physics-lab-kit 核对题意，生成可编辑场景、离线课件和教师讲解。"

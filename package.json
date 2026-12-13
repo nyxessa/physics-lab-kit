@@ -1,0 +1,24 @@
+{
+  "name": "physics-lab-kit",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "高中物理交互仿真与离线课件样例",
+  "license": "AGPL-3.0-only",
+  "author": "Nyxelith",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Nyxessa/physics-lab-kit.git"
+  },
+  "scripts": {
+    "build:kit": "node scripts/build-kit.mjs",
+    "pack:trial": "npm run build:kit && python -X utf8 scripts/pack_trial.py",
+    "test:kit": "npm run pack:trial && node --test tests/landing.test.mjs tests/cli.test.mjs tests/labs.test.mjs && python -X utf8 tests/single_browser.py",
+    "verify:source": "npm run pack:trial && python -X utf8 tests/clean_source.py",
+    "build": "npm run build:kit",
+    "test": "npm run test:kit"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}

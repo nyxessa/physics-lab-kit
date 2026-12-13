@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>物理演示台</title>
+<style>__CSS__
+.layout{align-items:start}
+.board{padding:18px 20px}
+#plot{max-height:440px;margin:10px 0}
+#plot text{font-size:17px}
+#phase{font-size:15px}
+#clock{font-size:16px}
+#readout{font-size:15px;color:#cef5e9;min-height:24px}
+.controls{padding:18px 22px}
+.controls label{gap:2px 10px;margin-top:10px;font-size:14px}
+.controls input,.controls select{padding:6px 9px;font-size:16px;border-radius:8px;border:1px solid #cbdbd6;width:100%;min-width:0;color:#153c3b}
+.controls small{min-width:48px}
+.buttons{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.buttons button{font-size:14px;padding:6px 10px}
+.buttons button.active{background:#d5f5e8;border-color:#35977d}
+#events button{display:grid;text-align:left}
+#events small{font-weight:400;font-size:12px}
+#events:empty,#presets:empty,#error:empty{display:none}
+#summary{font-size:17px;color:#006450;font-weight:600}
+#summary,#formulas p{margin:10px 0 0}
+#scope{margin:0 0 15px}
+#presets{border-top:1px solid #e2ede7;padding-top:12px}
+#plot{touch-action:pan-y}
+@media(max-width:640px){#plot text{font-size:21px}.board{padding:12px}#readout{font-size:13px}.transport{padding:12px}}
+</style>
+</head>
+<body>
+<main>
+<header><b class="brand">物理演示台</b><span id="subject"></span></header>
+<h1 id="title"></h1>
+<p id="scope" class="note"></p>
+<div class="layout">
+  <section class="panel">
+    <div class="board">
+      <div class="row"><b id="phase"></b><span id="clock"></span></div>
+      <svg id="plot" viewBox="0 0 680 412" role="img" aria-label="实验与物理量变化图"></svg>
+      <div id="readout"></div><div id="meters"></div>
+    </div>
+    <div class="transport">
+      <div id="motion">
+        <input type="range" id="time" min="0" max="10000" value="0" aria-label="运动进度">
+        <div class="row"><button id="play" class="primary">播放</button><button id="start">起点</button><button id="end">终点</button><small>演示用时 9 秒</small></div>
+      </div>
+      <div id="events" class="buttons"></div>
+      <p class="note" id="operation"></p>
+    </div>
+  </section>
+  <aside class="panel controls">
+    <div class="row"><h2>实验条件</h2><button id="reset">复位</button></div>
+    <div id="inputs"></div><p id="error" role="alert"></p>
+    <div id="presets" class="buttons"></div>
+    <button id="save">另存当前场景 JSON</button>
+  </aside>
+</div>
+<section class="panel results"><h2 id="heading"></h2><p id="summary"></p><div id="formulas"></div></section>
+__SOURCE_NOTICE__
+</main>
+<script type="application/json" id="scene">__SCENE__</script>
+<script>__PLAYER__</script>
+</body>
+</html>
